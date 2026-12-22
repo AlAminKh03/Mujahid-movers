@@ -1,0 +1,174 @@
+{
+  "hero": {
+    "src": "/images/ai/hero.jpeg",
+    "width": 2304,
+    "height": 1728,
+    "source": "ai"
+  },
+  "move": {
+    "src": "/images/ai/move.jpeg",
+    "width": 2560,
+    "height": 1600,
+    "source": "ai"
+  },
+  "buysell": {
+    "src": "/images/ai/buysell.jpeg",
+    "width": 2560,
+    "height": 1600,
+    "source": "ai"
+  },
+  "about": {
+    "src": "/images/ai/about.jpeg",
+    "width": 2688,
+    "height": 1512,
+    "source": "ai"
+  },
+  "service-house-villa-flat-moving": {
+    "src": "/images/ai/service-house-villa-flat-moving.jpeg",
+    "width": 2688,
+    "height": 1512,
+    "source": "ai"
+  },
+  "service-office-moving": {
+    "src": "/images/ai/service-office-moving.jpeg",
+    "width": 2688,
+    "height": 1512,
+    "source": "ai"
+  },
+  "service-packing-wrapping": {
+    "src": "/images/ai/service-packing-wrapping.jpeg",
+    "width": 2688,
+    "height": 1512,
+    "source": "ai"
+  },
+  "service-furniture-carpentry": {
+    "src": "/images/ai/service-furniture-carpentry.jpeg",
+    "width": 2688,
+    "height": 1512,
+    "source": "ai"
+  },
+  "service-loading-unloading": {
+    "src": "/images/ai/service-loading-unloading.jpeg",
+    "width": 2688,
+    "height": 1512,
+    "source": "ai"
+  },
+  "service-transportation": {
+    "src": "/images/ai/service-transportation.jpeg",
+    "width": 2688,
+    "height": 1512,
+    "source": "ai"
+  },
+  "cat-sofas": {
+    "src": "/images/stock/cat-sofas.jpg",
+    "width": 1920,
+    "height": 1282,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Cozy living room setting with a yellow sofa and a coffee table adorned with cups and a flower pot.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cozy_living_room_setting_with_a_yellow_sofa_and_a_coffee_table_adorned_with_cups_and_a_flower_pot.jpg"
+    }
+  },
+  "cat-bedroom": {
+    "src": "/images/stock/cat-bedroom.jpg",
+    "width": 1920,
+    "height": 1440,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Twin room in a German youth hostel with single beds and wardrobe B.jpg",
+      "author": "Profpcde",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "url": "https://commons.wikimedia.org/wiki/File:Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_B.jpg"
+    }
+  },
+  "cat-dining": {
+    "src": "/images/stock/cat-dining.jpg",
+    "width": 1920,
+    "height": 1435,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Wright dining table - HNT.jpg",
+      "author": "Eric Polk",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Wright_dining_table_-_HNT.jpg"
+    }
+  },
+  "cat-ac": {
+    "src": "/images/stock/cat-ac.jpg",
+    "width": 1920,
+    "height": 1440,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Wall-mount AC.jpg",
+      "author": "Douglas Paul Perkins",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Wall-mount_AC.jpg"
+    }
+  },
+  "cat-kitchen": {
+    "src": "/images/stock/cat-kitchen.jpg",
+    "width": 1920,
+    "height": 1440,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Freezer door open on refrigerator in home kitchen in New Orleans, March 2025.jpg",
+      "author": "Infrogmation of New Orleans",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Freezer_door_open_on_refrigerator_in_home_kitchen_in_New_Orleans,_March_2025.jpg"
+    }
+  },
+  "cat-laundry": {
+    "src": "/images/stock/cat-laundry.jpg",
+    "width": 1920,
+    "height": 1440,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Laundry time.jpg",
+      "author": "Infrogmation of New Orleans",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Laundry_time.jpg"
+    }
+  },
+  "cat-electronics": {
+    "src": "/images/stock/cat-electronics.jpg",
+    "width": 1920,
+    "height": 1280,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Living Room in Henderson House.jpg",
+      "author": "Noah Wulf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Living_Room_in_Henderson_House.jpg"
+    }
+  },
+  "cat-office": {
+    "src": "/images/stock/cat-office.jpg",
+    "width": 1920,
+    "height": 1282,
+    "source": "stock",
+    "credit": {
+      "source": "Wikimedia Commons",
+      "title": "Modern office space featuring a desk, chairs, and plants.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Modern_office_space_featuring_a_desk,_chairs,_and_plants.jpg"
+    }
+  }
+}

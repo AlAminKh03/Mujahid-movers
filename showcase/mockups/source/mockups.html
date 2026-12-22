@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Almarai:wght@400;700;800&display=block" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f2ea; --paper-2: #ede6d8; --card: #fffdf8; --ink: #17130f; --ink-2: #4b443b; --ink-3: #7a7165;
+    --line: #ddd3c1; --maroon: #8a1538; --maroon-dark: #6a0f2a; --kraft: #c9a26b; --kraft-soft: #ecdcc2; --wa: #1a9e50;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body { font-family: "Geist", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .scene { display: none; position: relative; overflow: hidden; }
+  .scene.on { display: block; }
+  .display { font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; }
+  .ar, [dir=rtl] { font-family: "Almarai", sans-serif; letter-spacing: 0; }
+  [dir=rtl] .display { font-family: "Almarai", sans-serif; letter-spacing: 0; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--maroon); display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+  [dir=rtl] .eyebrow { letter-spacing: 0; font-size: 16px; }
+  .tape { background: repeating-linear-gradient(-45deg, var(--kraft) 0 14px, #d6b583 14px 28px); }
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size: 4px 4px; }
+
+  /* Logo */
+  .logo { display: inline-flex; align-items: center; gap: 12px; font-family: "Bricolage Grotesque"; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; direction: ltr; }
+  .logo svg { width: 38px; height: 38px; }
+  .logo b { color: var(--maroon); font-weight: 700; }
+  .on-dark .logo b { color: var(--kraft); }
+  .on-dark .logo svg { background: var(--paper); border-radius: 10px; padding: 4px; width: 46px; height: 46px; }
+
+  /* Phone */
+  .phone { position: absolute; background: #121212; border-radius: calc(var(--w) * .145); padding: calc(var(--w) * .032);
+    box-shadow: 0 0 0 2px #3a3a3a inset, 0 0 0 1.5px #000, 0 40px 80px -20px rgba(23,19,15,.45), 0 18px 36px -18px rgba(23,19,15,.4); width: var(--w); }
+  .phone .screen { position: relative; border-radius: calc(var(--w) * .115); overflow: hidden; background: var(--paper); aspect-ratio: 390 / 891; }
+  .phone .status { height: calc(100% * 47 / 891); display: flex; align-items: center; justify-content: space-between; padding: 0 9%; font: 600 calc(var(--w) * .04)/1 "Geist"; color: var(--ink); background: var(--paper); position: relative; direction: ltr; }
+  .phone .status .island { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); width: 31%; height: 62%; background: #0b0b0b; border-radius: 99px; }
+  .phone .status .icons { display: flex; gap: 5%; align-items: center; width: 22%; justify-content: flex-end; }
+  .phone .screen img { display: block; width: 100%; }
+  .phone .btn-side { position: absolute; right: -3px; top: 22%; width: 3px; height: 9%; background: #2a2a2a; border-radius: 0 2px 2px 0; }
+
+  /* Browser. Set --h to crop it to a fixed height, and data-y to scroll the page (in page pixels). */
+  .browser { position: absolute; border-radius: 14px; overflow: hidden; background: #fff; width: var(--w); height: var(--h, auto); direction: ltr;
+    box-shadow: 0 0 0 1px rgba(23,19,15,.08), 0 50px 100px -30px rgba(23,19,15,.45), 0 20px 40px -20px rgba(23,19,15,.3); }
+  .browser .bar { height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #efebe3; border-bottom: 1px solid #e0d9cb; position: relative; z-index: 1; }
+  .browser .dots { display: flex; gap: 7px; }
+  .browser .dots span { width: 11px; height: 11px; border-radius: 50%; }
+  .browser .url { flex: 1; max-width: 46%; margin: 0 auto; height: 19px; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 6px;
+    font: 500 12px/1 "Geist"; color: var(--ink-2); }
+  .browser img { display: block; width: 100%; }
+
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--maroon); }
+  .label { position: absolute; font-size: 15px; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+  .label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--maroon); }
+</style>
+</head>
+<body>
+
+<!-- 01 HERO -->
+<section class="scene grain" id="hero" style="width:1600px;height:1000px;background:var(--paper)">
+  <div class="tape" style="position:absolute;left:-60px;right:-60px;bottom:60px;height:34px;transform:rotate(-2.2deg);opacity:.9"></div>
+  <div style="position:absolute;left:96px;top:130px;width:520px">
+    <div data-logo></div>
+    <p class="eyebrow" style="margin-top:64px">Website · Doha, Qatar</p>
+    <h1 class="display" style="font-size:74px;line-height:.98;font-weight:800;margin-top:22px">Moving &amp; used&nbsp;furniture, <span style="color:var(--maroon)">done properly.</span></h1>
+    <p style="font-size:20px;line-height:1.55;color:var(--ink-2);margin-top:26px;max-width:470px">A mobile-first, bilingual website for a Qatar moving company that also buys and sells used furniture and appliances.</p>
+    <div style="display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px;margin-top:32px">
+      <span class="chip"><span class="dot"></span>Mobile-first</span>
+      <span class="chip"><span class="dot"></span>English + <span class="ar">العربية</span></span>
+      <span class="chip"><span class="dot"></span>Email quotations</span>
+      <span class="chip"><span class="dot" style="background:var(--wa)"></span>WhatsApp</span>
+    </div>
+  </div>
+  <div data-browser="desktop/home.png" style="--w:800px;left:640px;top:150px"></div>
+  <div data-phone="mobile/home.png" style="--w:225px;left:1350px;top:400px"></div>
+</section>
+
+<!-- 02 MOBILE -->
+<section class="scene on-dark" id="mobile" style="width:1600px;height:1000px;background:radial-gradient(120% 90% at 50% 0%, #a01a43 0%, var(--maroon) 45%, var(--maroon-dark) 100%)">
+  <div class="tape" style="position:absolute;right:-80px;top:60px;width:520px;height:34px;transform:rotate(28deg);opacity:.85"></div>
+  <div style="position:absolute;left:96px;top:96px;color:#fff;width:470px">
+    <p class="eyebrow" style="color:var(--kraft-soft)">Built for phones first</p>
+    <h2 class="display" style="font-size:58px;line-height:1;font-weight:800;margin-top:18px">One thumb from a quote.</h2>
+    <p style="font-size:18px;line-height:1.55;color:rgba(255,255,255,.75);margin-top:20px;max-width:420px">A sticky bar for Call, WhatsApp and Free quote on every page, plus a three-step quote form that fits a phone screen.</p>
+  </div>
+  <div data-phone="mobile/menu-open.png" style="--w:220px;left:150px;top:470px;transform:rotate(-5deg)"></div>
+  <div data-phone="mobile/home.png" style="--w:280px;left:640px;top:215px;transform:rotate(-3deg)"></div>
+  <div data-phone="mobile/quote-step-2.png" style="--w:290px;left:955px;top:140px"></div>
+  <div data-phone="mobile/buy-sell.png" style="--w:280px;left:1275px;top:215px;transform:rotate(3deg)"></div>
+</section>
+
+<!-- 03 BILINGUAL -->
+<section class="scene grain" id="bilingual" style="width:1600px;height:1000px;background:var(--paper-2)">
+  <div style="position:absolute;left:0;right:0;top:150px;text-align:center">
+    <p class="eyebrow" style="justify-content:center">Two languages, one site</p>
+    <h2 class="display" style="font-size:58px;line-height:1.02;font-weight:800;margin-top:16px">English and <span class="ar" style="color:var(--maroon);font-weight:800">العربية</span>, right-to-left done right.</h2>
+  </div>
+  <div data-browser="desktop/home.png" style="--w:560px;left:40px;top:340px"></div>
+  <div data-phone="mobile/home.png" style="--w:170px;left:620px;top:338px"></div>
+  <div data-phone="mobile/ar-home.png" style="--w:170px;left:810px;top:338px"></div>
+  <div data-browser="desktop/ar-home.png" style="--w:560px;left:1000px;top:340px"></div>
+  <p class="label" style="left:40px;top:770px">English, left to right</p>
+  <p class="label ar" dir="rtl" style="right:40px;top:770px">العربية، من اليمين إلى اليسار</p>
+</section>
+
+<!-- 04 PAGES -->
+<section class="scene on-dark" id="pages" style="width:1600px;height:1000px;background:var(--ink)">
+  <div class="tape" style="position:absolute;left:0;right:0;top:0;height:10px"></div>
+  <div style="position:absolute;left:96px;top:64px;color:#fff;display:flex;align-items:end;justify-content:space-between;width:1408px">
+    <div>
+      <p class="eyebrow" style="color:var(--kraft)">Every page</p>
+      <h2 class="display" style="font-size:52px;line-height:1;font-weight:800;margin-top:16px">Services, buy &amp; sell, quotes.</h2>
+    </div>
+    <div data-logo></div>
+  </div>
+  <div data-browser="desktop/services-full.png" data-y="120" style="--w:680px;--h:360px;left:96px;top:205px"></div>
+  <div data-browser="desktop/buy-sell-full.png" data-y="120" style="--w:680px;--h:360px;left:824px;top:205px"></div>
+  <div data-browser="desktop/quote.png" data-y="120" style="--w:680px;--h:360px;left:96px;top:600px"></div>
+  <div data-browser="desktop/service-house-moving.png" data-y="120" style="--w:680px;--h:360px;left:824px;top:600px"></div>
+</section>
+
+<!-- 05 FULL PAGE -->
+<section class="scene grain" id="fullpage" style="width:1600px;height:1000px;background:var(--kraft-soft)">
+  <div style="position:absolute;left:96px;top:90px;width:330px">
+    <p class="eyebrow">Home page, on a phone</p>
+    <h2 class="display" style="font-size:52px;line-height:1;font-weight:800;margin-top:16px">Top to bottom.</h2>
+    <p style="font-size:18px;line-height:1.6;color:var(--ink-2);margin-top:22px">A quick quote, the services, buy &amp; sell, how it works, why choose us, coverage across Qatar, FAQs and a closing call to action.</p>
+  </div>
+  <div id="slices" style="position:absolute;left:452px;top:70px;display:flex;gap:20px;align-items:flex-start"></div>
+</section>
+
+<!-- 06 SOCIAL SQUARE, ENGLISH -->
+<section class="scene on-dark" id="square" style="width:1080px;height:1080px;background:var(--maroon)">
+  <div class="tape" style="position:absolute;left:-60px;right:-60px;top:640px;height:40px;transform:rotate(-8deg)"></div>
+  <div style="position:absolute;left:84px;top:96px;color:#fff;width:470px">
+    <div data-logo style="color:#fff"></div>
+    <h2 class="display" style="font-size:66px;line-height:.98;font-weight:800;margin-top:60px">New website, now live.</h2>
+    <p style="font-size:21px;line-height:1.5;color:rgba(255,255,255,.8);margin-top:24px">Moving, packing and used furniture, all over Qatar. Get a free quote online or on WhatsApp.</p>
+    <p class="display" style="font-size:24px;font-weight:700;color:var(--kraft-soft);margin-top:30px">Fast • Safe • Reliable • Affordable</p>
+  </div>
+  <div data-phone="mobile/home.png" style="--w:360px;left:630px;top:110px;transform:rotate(5deg)"></div>
+  <div style="position:absolute;left:84px;bottom:84px;color:#fff">
+    <p class="display" data-domain style="font-size:46px;font-weight:800;letter-spacing:-0.02em"></p>
+    <p style="font-size:21px;color:rgba(255,255,255,.85);margin-top:14px">Call or WhatsApp <b class="ltr" style="color:#fff">+974 6669 9806</b></p>
+    <p style="font-size:18px;color:rgba(255,255,255,.7);margin-top:6px">or call <span class="ltr">+974 6669 9806</span></p>
+  </div>
+</section>
+
+<!-- 07 SOCIAL SQUARE, ARABIC -->
+<section class="scene on-dark" id="square-ar" dir="rtl" style="width:1080px;height:1080px;background:var(--maroon)">
+  <div class="tape" style="position:absolute;left:-60px;right:-60px;top:640px;height:40px;transform:rotate(8deg)"></div>
+  <div style="position:absolute;right:84px;top:96px;color:#fff;width:470px">
+    <div data-logo style="color:#fff"></div>
+    <h2 class="display" style="font-size:66px;line-height:1.2;font-weight:800;margin-top:52px">موقعنا الجديد متاح الآن.</h2>
+    <p style="font-size:23px;line-height:1.7;color:rgba(255,255,255,.85);margin-top:20px">نقل عفش وتغليف، وبيع وشراء الأثاث المستعمل، في جميع أنحاء قطر. اطلب عرض سعر مجاني من الموقع أو عبر واتساب.</p>
+    <p class="display" style="font-size:26px;font-weight:700;color:var(--kraft-soft);margin-top:26px">سريع • آمن • موثوق • بأسعار مناسبة</p>
+  </div>
+  <div data-phone="mobile/ar-home.png" style="--w:360px;left:90px;top:110px;transform:rotate(-5deg)"></div>
+  <div style="position:absolute;right:84px;bottom:84px;color:#fff">
+    <p class="display ltr" data-domain style="font-family:'Bricolage Grotesque';font-size:46px;font-weight:800;letter-spacing:-0.02em"></p>
+    <p style="font-size:22px;color:rgba(255,255,255,.85);margin-top:14px">اتصال / واتساب <b class="ltr" style="color:#fff;font-family:Geist">+974 6669 9806</b></p>
+    <p style="font-size:19px;color:rgba(255,255,255,.7);margin-top:6px">اتصال <span class="ltr" style="font-family:Geist">+974 6669 9806</span></p>
+  </div>
+</section>
+
+<script>
+  // Change this once the real domain is known.
+  const DOMAIN = "mujahidmoving.com";
+  const SHOTS = "../../screenshots/";
+  const PAGE_W = 1440, PHONE_W = 390; // CSS width of the desktop and phone screenshots
+
+  const logoSvg = `<svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="22" rx="3" fill="#8a1538"/><rect x="13" y="6" width="6" height="22" fill="#c9a26b"/><path d="M2 11h28" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><path d="M7 22l3-3 3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  document.querySelectorAll("[data-logo]").forEach((el) => { el.innerHTML = `<span class="logo">${logoSvg}<span>Mujahid<b> Moving</b></span></span>`; });
+  document.querySelectorAll("[data-domain]").forEach((el) => { el.textContent = DOMAIN; });
+
+  const signal = `<svg viewBox="0 0 18 12" style="width:34%"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>`;
+  const wifi = `<svg viewBox="0 0 16 12" style="width:30%"><path d="M8 11.5l2.4-2.9a3.6 3.6 0 0 0-4.8 0zM3.3 6.4a7 7 0 0 1 9.4 0l1.5-1.8a9.4 9.4 0 0 0-12.4 0zM.2 2.8l1.5 1.8a10.4 10.4 0 0 1 12.6 0l1.5-1.8a12.8 12.8 0 0 0-15.6 0z"/></svg>`;
+  const batt = `<svg viewBox="0 0 26 12" style="width:44%"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6"/><path d="M24 4v4a2 2 0 0 0 0-4z" opacity=".4"/></svg>`;
+  document.querySelectorAll("[data-phone]").forEach((el) => {
+    el.classList.add("phone");
+    el.innerHTML = `<span class="btn-side"></span><div class="screen"><div class="status"><span>9:41</span><span class="island"></span><span class="icons" style="fill:currentColor">${signal}${wifi}${batt}</span></div><img src="${SHOTS + el.dataset.phone}"></div>`;
+  });
+  document.querySelectorAll("[data-browser]").forEach((el) => {
+    el.classList.add("browser");
+    const w = parseFloat(getComputedStyle(el).getPropertyValue("--w"));
+    const y = (parseFloat(el.dataset.y) || 0) * (w / PAGE_W);
+    el.innerHTML = `<div class="bar"><div class="dots"><span style="background:#e0675d"></span><span style="background:#e3b341"></span><span style="background:#5fbf55"></span></div>
+      <div class="url"><svg viewBox="0 0 12 14" width="10" height="11"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="#7a7165"/><path d="M3.3 6V4.3a2.7 2.7 0 0 1 5.4 0V6" stroke="#7a7165" stroke-width="1.4" fill="none"/></svg>${DOMAIN}</div><div style="width:47px"></div></div>
+      <img src="${SHOTS + el.dataset.browser}" style="margin-top:${-y}px">`;
+  });
+
+  // Full-page slices: the phone home page (mobile/home-full.png) cut into columns.
+  // Cuts snap to section edges listed in home-full.sections.json (written by screenshots.js), so no heading is split.
+  async function buildSlices() {
+    const src = SHOTS + "mobile/home-full.png";
+    const img = new Image(); img.src = src; await img.decode();
+    const pageH = img.naturalHeight * (PHONE_W / img.naturalWidth); // in CSS px
+    let edges = [];
+    try { edges = await (await fetch(SHOTS + "mobile/home-full.sections.json")).json(); } catch {}
+    const W = 172, scale = W / PHONE_W, n = 6, maxH = 880 / scale;
+    const target = pageH / n, cuts = [0];
+    for (let i = 1; i < n; i++) {
+      const ideal = target * i, prev = cuts[i - 1];
+      const ok = edges.filter((e) => e > prev + target * .6 && e < prev + maxH && Math.abs(e - ideal) < target * .4);
+      cuts.push(ok.length ? ok.reduce((a, b) => Math.abs(b - ideal) < Math.abs(a - ideal) ? b : a) : ideal);
+    }
+    cuts.push(pageH);
+    const box = document.getElementById("slices");
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement("div"), h = (cuts[i + 1] - cuts[i]) * scale;
+      d.style.cssText = `width:${W}px;height:${h}px;border-radius:12px;overflow:hidden;background:var(--paper) url('${src}') 0 ${-cuts[i] * scale}px / ${W}px auto no-repeat;box-shadow:0 0 0 1px rgba(23,19,15,.08),0 30px 60px -24px rgba(23,19,15,.4)`;
+      box.appendChild(d);
+    }
+  }
+
+  const id = new URLSearchParams(location.search).get("s") || "hero";
+  document.getElementById(id).classList.add("on");
+  // render.js waits for this before capturing.
+  window.ready = Promise.all([
+    document.fonts.ready,
+    ...[...document.querySelectorAll(`#${id} img`)].map((i) => i.decode()),
+    id === "fullpage" ? buildSlices() : 0,
+  ]).then(() => "ok", (e) => "error: " + e);
+</script>
+</body>
+</html>
