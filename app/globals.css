@@ -60,6 +60,18 @@ p {
   text-wrap: pretty;
 }
 
+/* ---------- Logo: a fixed Latin lockup, the same on English and Arabic pages ---------- */
+.logo .logo-name,
+[dir="rtl"] .logo .logo-name {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em !important;
+}
+.logo .logo-tagline,
+[dir="rtl"] .logo .logo-tagline {
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.24em !important;
+}
+
 /* ---------- Arabic / RTL ---------- */
 [dir="rtl"] body,
 [dir="rtl"] h1,

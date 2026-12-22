@@ -33,18 +33,57 @@ export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
-/** Wordmark: a parcel box glyph + name. Stands in until the real logo arrives. */
+/** Flag of Qatar (11:28): maroon field, white hoist band with 9 points. */
+export function QatarFlag({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 28 11" className={className} aria-hidden>
+      <rect width="28" height="11" fill="#8A1538" />
+      <path
+        fill="#fff"
+        d="M0 0H7L10 .611 7 1.222 10 1.833 7 2.444 10 3.056 7 3.667 10 4.278 7 4.889 10 5.5 7 6.111 10 6.722 7 7.333 10 7.944 7 8.556 10 9.167 7 9.778 10 10.389 7 11H0Z"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Brand mark: an "M" drawn as two rooflines (homes) over a packed box, on a maroon tile.
+ * Same artwork as app/icon.svg, so keep the two in step.
+ */
+export function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden>
+      <rect width="40" height="40" rx="10" fill="#8A1538" />
+      <path
+        d="M9.5 30V17.5L15 11.5L20 17L25 11.5L30.5 17.5V30"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="15.5" y="21.5" width="9" height="8.5" rx="1.2" fill="#C9A26B" />
+      <path d="M20 21.5v3.6" stroke="#8A1538" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Logo lockup: mark + "Mujahid Moving" + Qatar flag, with a small tagline. Always left-to-right. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden>
-        <rect x="2" y="6" width="28" height="22" rx="3" fill="var(--color-maroon)" />
-        <rect x="13" y="6" width="6" height="22" fill="var(--color-kraft)" />
-        <path d="M2 11h28" stroke="#fff" strokeOpacity=".25" strokeWidth="1.5" />
-        <path d="M7 22l3-3 3 3" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span className="font-display text-[1.15rem] font-bold leading-none tracking-tight">
-        Mujahid<span className="text-maroon"> Moving</span>
+    <span dir="ltr" className={`logo inline-flex items-center gap-2 sm:gap-2.5 ${className}`}>
+      <LogoMark className="size-[34px] shrink-0 sm:size-10" />
+      <span className="flex flex-col gap-1">
+        <span className="logo-name flex items-center gap-1.5 whitespace-nowrap text-[1.08rem] font-bold leading-none tracking-tight sm:gap-2 sm:text-[1.2rem]">
+          <span>
+            Mujahid<span className="text-maroon"> Moving</span>
+          </span>
+          <QatarFlag className="h-[0.62rem] w-auto shrink-0 rounded-[1.5px] shadow-[0_0_0_1px_rgba(0,0,0,.12)] sm:h-[0.7rem]" />
+          <span className="sr-only">Qatar</span>
+        </span>
+        <span className="logo-tagline hidden whitespace-nowrap text-[0.6rem] font-semibold uppercase leading-none opacity-60 sm:block">
+          Movers &amp; Packers · Qatar
+        </span>
       </span>
     </span>
   );

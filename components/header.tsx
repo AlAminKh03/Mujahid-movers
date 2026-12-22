@@ -73,7 +73,7 @@ export function Header({ lang, t }: Props) {
           </div>
         </div>
 
-        <div className="wrap flex h-16 items-center justify-between gap-6 md:h-[72px]">
+        <div className="wrap flex h-16 items-center justify-between gap-3 md:h-[72px] md:gap-6">
           <Link href={href("/")} aria-label={c.homeAria}>
             <Logo />
           </Link>
