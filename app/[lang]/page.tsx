@@ -19,8 +19,10 @@ export default async function HomePage() {
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden">
-        <div className="wrap grid items-center gap-10 pb-14 pt-8 md:gap-12 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-24">
-          <div>
+        {/* Top-aligned: the right column (photo + quick-quote card hanging below it) is much taller
+            than the text, so centring pushed the headline far down on desktop. */}
+        <div className="wrap grid items-start gap-10 pb-14 pt-8 md:gap-12 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-24">
+          <div className="lg:pt-10">
             <p className="eyebrow">{h.eyebrow}</p>
             <h1 className="mt-5 text-[2.85rem] font-extrabold leading-[0.98] sm:text-6xl lg:text-[4.6rem]">
               {h.titleA}
