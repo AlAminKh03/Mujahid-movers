@@ -33,6 +33,7 @@ export default async function ServicesPage() {
               <Photo
                 slot={`service-${s.slug}`}
                 alt={t.images[`service-${s.slug}`]}
+                eager={i === 0}
                 sizes="(min-width: 768px) 260px, 100vw"
                 className="rounded-[10px]"
                 aspect="16/10"

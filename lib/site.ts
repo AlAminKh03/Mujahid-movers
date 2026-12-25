@@ -3,7 +3,7 @@ import type { Dict } from "./i18n/en";
 
 export const site = {
   name: "Mujahid Moving",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mujahidmoving.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mujahidmovers.com",
   phones: [
     { key: "primary", display: "+974 6669 9806", e164: "+97466699806", whatsapp: true },
   ],

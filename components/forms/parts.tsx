@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, use, useEffect, useRef } from "react";
+import { createContext, use, useEffect, useRef, useSyncExternalStore } from "react";
 import { CircleAlert, LoaderCircle, Phone } from "lucide-react";
 import type { FormState } from "@/lib/form-state";
 import type { Locale } from "@/lib/i18n/config";
@@ -22,6 +22,17 @@ export type FormText = {
 
 const TextCtx = createContext<FormText | null>(null);
 export const FormTextProvider = TextCtx.Provider;
+const noSubscribe = () => () => {};
+const todayInQatar = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Qatar" });
+
+/**
+ * Today's date in Qatar as YYYY-MM-DD, for a date input's `min` so nobody books a move in the past.
+ * Undefined on the server (no `min` in the HTML), so the client value can't cause a hydration mismatch.
+ */
+export function useTodayInQatar() {
+  return useSyncExternalStore(noSubscribe, todayInQatar, () => undefined);
+}
+
 export function useFormText() {
   const t = use(TextCtx);
   if (!t) throw new Error("useFormText must be used inside FormTextProvider");

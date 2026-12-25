@@ -8,7 +8,7 @@ import { initialFormState, type FormState } from "@/lib/form-state";
 import { fill } from "@/lib/i18n/config";
 import { extraKeys, services, sizeKeys } from "@/lib/site";
 import { ServiceIcon } from "../icons";
-import { bind, Field, FormError, FormTextProvider, HiddenFields, SubmitButton, SuccessPanel, useFormText, ForwardIcon, type FormText } from "./parts";
+import { bind, Field, FormError, FormTextProvider, HiddenFields, SubmitButton, SuccessPanel, useFormText, useTodayInQatar, ForwardIcon, type FormText } from "./parts";
 
 type Prefill = { service?: string; from?: string; to?: string; size?: string };
 
@@ -60,6 +60,7 @@ function firstErrorStep(state: FormState) {
 
 function QuoteFormInner({ prefill, onReset }: { prefill: Prefill; onReset: () => void }) {
   const text = useFormText();
+  const today = useTodayInQatar();
   const f = text.forms;
   const [state, action, pending] = useActionState<FormState, FormData>(submitQuote, initialFormState);
   const [step, setStep] = useState(0);
@@ -153,7 +154,7 @@ function QuoteFormInner({ prefill, onReset }: { prefill: Prefill; onReset: () =>
                 disabled={i > step}
                 onClick={() => goTo(i)}
                 aria-current={i === step ? "step" : undefined}
-                className="group block w-full text-start disabled:cursor-default"
+                className="group block w-full py-2 text-start disabled:cursor-default"
               >
                 <span className={`block h-1.5 rounded-full transition-colors ${i <= step ? "bg-maroon" : "bg-line"}`} />
                 <span
@@ -239,7 +240,7 @@ function QuoteFormInner({ prefill, onReset }: { prefill: Prefill; onReset: () =>
             </select>
           </Field>
           <Field label={f.date} name="date" state={state} optional>
-            <input {...bind(state, "date")} className="field" type="date" />
+            <input {...bind(state, "date")} className="field" type="date" min={today} />
           </Field>
         </div>
         <datalist id="qa-areas">

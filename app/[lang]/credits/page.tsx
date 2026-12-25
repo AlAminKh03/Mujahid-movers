@@ -23,11 +23,11 @@ export default async function CreditsPage() {
       <PageHero eyebrow={c.title} title={c.title} lead={c.lead} />
       <section className="wrap py-12 md:py-20">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rows.map(([slot, e]) => {
+          {rows.map(([slot, e], i) => {
             const cr = e.credit as Credit;
             return (
               <li key={slot} className="label-card flex gap-4 p-3">
-                <Photo slot={slot} alt={t.images[slot]} sizes="96px" aspect="1/1" className="w-24 shrink-0 rounded-[10px]" />
+                <Photo slot={slot} alt={t.images[slot]} eager={i < 3} sizes="96px" aspect="1/1" className="w-24 shrink-0 rounded-[10px]" />
                 <div className="min-w-0 text-sm leading-relaxed">
                   <p className="font-semibold">{t.images[slot]}</p>
                   <p className="text-ink-2">

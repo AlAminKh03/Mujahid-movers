@@ -14,7 +14,7 @@ Branded compositions with the site in device frames. JPEG, 2× resolution.
 | `06-social-square.jpg` | 2160 × 2160 | Instagram/Facebook "new website" post, English, with the web address and phone numbers |
 | `07-social-square-ar.jpg` | 2160 × 2160 | The same post in Arabic |
 
-The browser bars and social posts show `mujahidmoving.com`, which is the placeholder domain in `.env.example`. Once the real domain is known, change `DOMAIN` at the top of the script in `source/mockups.html` and re-render (step 3 below).
+The browser bars and social posts use `DOMAIN` at the top of the script in `source/mockups.html`, now the real domain `mujahidmovers.com`. The rendered images in `mockups/` still show the old placeholder (`mujahidmoving.com`) until you re-render them (step 3 below).
 
 To redo everything after changing the site or its photos (run from this `showcase/` folder; needs Microsoft Edge):
 

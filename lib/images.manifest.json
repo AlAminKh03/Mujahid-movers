@@ -19,8 +19,8 @@
   },
   "about": {
     "src": "/images/ai/about.jpeg",
-    "width": 2688,
-    "height": 1512,
+    "width": 2400,
+    "height": 1350,
     "source": "ai"
   },
   "service-house-villa-flat-moving": {
@@ -49,14 +49,14 @@
   },
   "service-loading-unloading": {
     "src": "/images/ai/service-loading-unloading.jpeg",
-    "width": 2688,
-    "height": 1512,
+    "width": 2400,
+    "height": 1350,
     "source": "ai"
   },
   "service-transportation": {
     "src": "/images/ai/service-transportation.jpeg",
-    "width": 2688,
-    "height": 1512,
+    "width": 2400,
+    "height": 1350,
     "source": "ai"
   },
   "cat-sofas": {

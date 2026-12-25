@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ServiceIcon } from "@/components/icons";
 import { Photo } from "@/components/photo";
@@ -12,7 +13,10 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/services/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/[lang]/services/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   if (!isServiceSlug(slug)) return {};
   const { lang, t } = await getI18n();
@@ -21,11 +25,41 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
     title: fill(t.servicePage.metaTitle, { title: s.title }),
     description: s.summary,
     alternates: alternatesFor(lang, `/services/${slug}`),
-    openGraph: { title: `${s.title} | ${t.brand}`, description: s.summary },
+    // Keep the layout's share image: setting openGraph here would otherwise replace it.
+    openGraph: { title: `${s.title} | ${t.brand}`, description: s.summary, images: (await parent).openGraph?.images ?? [] },
   };
 }
 
-export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
+// `slug` is URL data, so it's read inside <Suspense>: the shared App Shell stays instant on
+// navigation (a skeleton shows at once, which matters most on slow mobile data), and every slug
+// is still fully prerendered via generateStaticParams for first loads.
+export default function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
+  return (
+    <Suspense fallback={<ServiceSkeleton />}>
+      <ServiceContent params={params} />
+    </Suspense>
+  );
+}
+
+/** Mirrors the top of the service page on a phone: icon, title, summary, buttons, photo. */
+function ServiceSkeleton() {
+  return (
+    <section className="border-b border-line" aria-busy="true">
+      <div className="wrap animate-pulse py-10 md:py-20">
+        <div className="h-4 w-40 rounded bg-paper-2" />
+        <div className="mt-8 size-14 rounded-2xl bg-paper-2" />
+        <div className="mt-6 h-10 w-4/5 rounded-lg bg-paper-2 md:h-14" />
+        <div className="mt-3 h-10 w-3/5 rounded-lg bg-paper-2 md:h-14" />
+        <div className="mt-6 h-4 w-full max-w-2xl rounded bg-paper-2" />
+        <div className="mt-3 h-4 w-2/3 max-w-xl rounded bg-paper-2" />
+        <div className="mt-8 h-12 w-full rounded-full bg-paper-2 sm:w-72" />
+        <div className="mt-10 aspect-video w-full rounded-card bg-paper-2 md:mt-14" />
+      </div>
+    </section>
+  );
+}
+
+async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug]">, "params">) {
   const { slug } = await params;
   if (!isServiceSlug(slug)) notFound();
   const { t, href } = await getI18n();
@@ -49,7 +83,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       <section className="border-b border-line">
         <div className="wrap py-10 md:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-ink-3">
-            <Link href={href("/services")} className="hover:text-ink">
+            <Link href={href("/services")} className="-my-3 inline-block py-3 hover:text-ink">
               {p.breadcrumb}
             </Link>
             <span className="mx-2">/</span>

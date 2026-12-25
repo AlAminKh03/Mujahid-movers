@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { submitSell } from "@/app/actions";
 import { initialFormState, type FormState } from "@/lib/form-state";
-import { bind, Field, FormError, FormTextProvider, HiddenFields, SubmitButton, SuccessPanel, useFormText, type FormText } from "./parts";
+import { bind, Field, FormError, FormTextProvider, HiddenFields, SubmitButton, SuccessPanel, useFormText, useTodayInQatar, type FormText } from "./parts";
 
 export function SellForm({ text }: { text: FormText }) {
   const [key, setKey] = useState(0);
@@ -16,6 +16,7 @@ export function SellForm({ text }: { text: FormText }) {
 
 function SellFormInner({ onReset }: { onReset: () => void }) {
   const { forms } = useFormText();
+  const today = useTodayInQatar();
   const f = forms;
   const s = forms.sell;
   const [state, action, pending] = useActionState<FormState, FormData>(submitSell, initialFormState);
@@ -40,7 +41,7 @@ function SellFormInner({ onReset }: { onReset: () => void }) {
           <input {...bind(state, "area")} className="field" placeholder={s.areaPh} required />
         </Field>
         <Field label={s.leaving} name="leaving" state={state} optional>
-          <input {...bind(state, "leaving")} className="field" type="date" />
+          <input {...bind(state, "leaving")} className="field" type="date" min={today} />
         </Field>
       </div>
       <Field label={s.items} name="items" state={state} hint={s.itemsHint}>

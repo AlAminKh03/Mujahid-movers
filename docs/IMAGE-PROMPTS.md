@@ -21,7 +21,9 @@ Images are cropped to the slot's aspect ratio automatically, so keep the subject
 
 ### Shared style (paste before every prompt)
 
-> Photorealistic photograph, natural soft daylight, warm neutral palette (cream, sand, light wood) with a few deep maroon accents. Modern apartment or villa in Doha, Qatar: clean, bright, uncluttered. 35mm lens, shallow depth of field, editorial look, not a staged stock photo. No text, no logos, no brand names, no watermarks. People only from behind or the side, with no faces in focus.
+> Photorealistic photograph, natural soft daylight, warm neutral palette (cream, sand, light wood) with a few deep maroon accents. Modern apartment or villa in Doha, Qatar: clean, bright, uncluttered. 35mm lens, shallow depth of field, editorial look, not a staged stock photo. No text, no logos, no brand names, no watermarks. People only from behind or the side, with no faces in focus. Any truck is a white hoodless cab-over light truck with an open dropside bed (flat, upright front with the cab over the engine, like a Kia K2500/K4000), loads roped down on the open bed. Never a truck with a bonnet or hood.
+
+> **Trucks:** the company runs hoodless (cab-over) Kia-style dropside trucks. The `about`, `service-loading-unloading` and `service-transportation` slots now use the owner's own truck photos (AI-upscaled to 4K, cropped to 16:9), so only regenerate them if you have no better real photo. Every truck in an image, and the truck icon (`CabOverTruck` in `components/icons.tsx`), must have a flat front with no bonnet. Reject any generated image that shows a truck with a hood.
 
 ## Slots
 
@@ -30,13 +32,13 @@ Images are cropped to the slot's aspect ratio automatically, so keep the subject
 | `hero` | 4:3 | Home, top (behind the quick-quote card) | Two movers in plain dark-maroon work t-shirts carrying a wrapped sofa through the doorway of a bright modern flat. Stacked cardboard boxes sealed with brown tape in the foreground. Seen from behind and side. |
 | `move` | 16:10 | Home, "Moving" card | A living room mid-move: neatly stacked, labelled cardboard boxes, a rolled rug, furniture wrapped in stretch film and moving blankets. Calm, organised, warm light from a large window. |
 | `buysell` | 16:10 | Home "Buy & Sell" card, Buy & Sell page | A small, tidy used-furniture showroom: a good-condition fabric sofa, a wooden dining set, a wardrobe and a split AC unit on the floor, arranged neatly. Clean concrete floor, warm light. |
-| `about` | 16:9 | About page | The open rear of a covered white box truck being loaded with wrapped furniture and boxes, parked outside a modern villa with sandy-coloured walls. Movers seen from behind. |
+| `about` | 16:9 | About page | The open dropside bed of a white hoodless cab-over light truck being loaded with wrapped furniture and boxes, parked outside a modern villa with sandy-coloured walls. Movers seen from behind. |
 | `service-house-villa-flat-moving` | 16:9 | Home-moving page | Entrance hall of a modern villa during a move: boxes, a wrapped mirror leaning on the wall, a mover in a maroon t-shirt carrying a box towards the door, seen from behind. |
 | `service-office-moving` | 16:9 | Office-moving page | An office floor being packed after hours: desks with monitors wrapped in bubble wrap, crates of files labelled with coloured tape, office chairs grouped together. |
 | `service-packing-wrapping` | 16:9 | Packing page | Close-up of hands sealing a cardboard box with brown packing tape on a table, with a roll of bubble wrap and wrapped glassware next to it. |
 | `service-furniture-carpentry` | 16:9 | Carpentry page | Close-up of hands using a cordless screwdriver to assemble a wooden wardrobe panel, with small screws in a labelled zip bag beside it. |
-| `service-loading-unloading` | 16:9 | Loading page | Two workers loading stacked boxes and a wrapped fridge into a truck using a hand trolley and a ramp, seen from the side. Daylight, sandy street. |
-| `service-transportation` | 16:9 | Transport page | A clean white covered moving truck (no logo) driving on a modern Doha road at golden hour, with palm trees and modern towers soft in the background. |
+| `service-loading-unloading` | 16:9 | Loading page | Two workers loading stacked boxes and a wrapped fridge onto the open bed of a hoodless cab-over dropside truck using a hand trolley and a ramp, seen from the side. Daylight, sandy street. |
+| `service-transportation` | 16:9 | Transport page | A clean white hoodless cab-over light truck with an open dropside bed and a flat upright front, load roped down (no logo) driving on a modern Doha road at golden hour, with palm trees and modern towers soft in the background. |
 | `cat-sofas` | 4:3 | Buy & Sell category | A good-condition grey three-seater fabric sofa in a bright room, plain background. |
 | `cat-bedroom` | 4:3 | Buy & Sell category | A made double bed with a wooden headboard and a white two-door wardrobe, simple bright bedroom. |
 | `cat-dining` | 4:3 | Buy & Sell category | A wooden dining table with six chairs in a bright room, plain wall. |

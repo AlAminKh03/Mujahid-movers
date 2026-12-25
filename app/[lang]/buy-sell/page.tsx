@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Camera, Handshake, Truck } from "lucide-react";
+import { Camera, Handshake } from "lucide-react";
 import { SellForm } from "@/components/forms/sell-form";
-import { WhatsAppIcon } from "@/components/icons";
+import { CabOverTruck, WhatsAppIcon } from "@/components/icons";
 import { Photo } from "@/components/photo";
 import { categorySlots } from "@/lib/images";
 import { CtaBand, Faq, PageHero, SectionHeading } from "@/components/ui";
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const stepIcons = [Camera, Handshake, Truck];
+const stepIcons = [Camera, Handshake, CabOverTruck];
 
 export default async function BuySellPage() {
   const { lang, t } = await getI18n();
@@ -50,7 +50,7 @@ export default async function BuySellPage() {
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-10 lg:grid-cols-4 lg:gap-5">
           {t.categories.map((c, i) => (
             <div key={c.title} className="label-card overflow-hidden">
-              <Photo slot={categorySlots[i]} alt={t.images[categorySlots[i]]} sizes="(min-width: 1024px) 25vw, 50vw" />
+              <Photo slot={categorySlots[i]} alt={t.images[categorySlots[i]]} eager={i < 2} sizes="(min-width: 1024px) 25vw, 50vw" />
               <div className="p-3 sm:p-5">
                 <h3 className="font-bold sm:text-lg">{c.title}</h3>
                 <p className="mt-1 text-[0.85rem] leading-relaxed text-ink-2 sm:mt-2 sm:text-[0.95rem]">{c.items}</p>

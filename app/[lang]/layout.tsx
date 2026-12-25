@@ -81,8 +81,13 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   };
 
   return (
-    <html lang={lang} dir={dirOf(lang)} className={`${display.variable} ${body.variable} ${arabic.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col">
+    <html
+      lang={lang}
+      dir={dirOf(lang)}
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${body.variable} ${arabic.variable} antialiased`}>
+      {/* Extensions such as ColorZilla add attributes to <body> before React loads. */}
+      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"

@@ -1,12 +1,16 @@
 import { lang as rootLang } from "next/root-params";
-import { hasLocale, localizePath, defaultLocale, type Locale } from "./config";
+import { notFound } from "next/navigation";
+import { hasLocale, localizePath, type Locale } from "./config";
 import type { Dict } from "./en";
 import { dictionaries } from "./dictionaries";
 
 
 export async function getLocale(): Promise<Locale> {
   const l = await rootLang();
-  return l && hasLocale(l) ? l : defaultLocale;
+  // The proxy skips file-like paths, so /sw.js or /wp-login.php arrive here as lang="sw.js" etc.
+  // Those must 404, not render the English home page with a 200.
+  if (!l || !hasLocale(l)) notFound();
+  return l;
 }
 
 /** Current locale, its dictionary, and a path localizer, for Server Components. */

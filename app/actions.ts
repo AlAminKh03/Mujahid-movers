@@ -26,7 +26,13 @@ function fields(v: Dict["validation"]) {
     phone: z
       .string(v.phone)
       .trim()
-      .transform((s) => s.replace(/[\s\-()]/g, ""))
+      // Arabic phone keyboards often type Eastern Arabic (٠-٩) or Persian (۰-۹) digits.
+      .transform((s) =>
+        s
+          .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+          .replace(/[\s\-()]/g, ""),
+      )
       .refine((s) => /^\+?\d{8,15}$/.test(s), v.phone),
     email: z.union([z.literal(""), z.email(v.email).max(120, v.tooLong)], v.email).optional().default(""),
     date: z.union([z.literal(""), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, v.date)], v.date).optional().default(""),

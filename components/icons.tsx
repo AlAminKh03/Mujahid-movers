@@ -5,10 +5,27 @@ import {
   House,
   Package,
   Repeat,
-  Truck,
+  createLucideIcon,
   type LucideProps,
 } from "lucide-react";
 import type { IconName } from "@/lib/site";
+
+/**
+ * The company's own truck: a hoodless (cab-over) light truck with an open dropside bed and a
+ * load on it, like a Kia K2500/K4000. The cab sits on top of the engine, so the front is flat
+ * and upright with no bonnet. Lucide's own `Truck` has a sloped nose and a closed box, so don't
+ * swap back to it. Same 24px grid and stroke style as the Lucide set.
+ */
+export const CabOverTruck = createLucideIcon("cab-over-truck", [
+  ["path", { d: "M14 18V8a1 1 0 0 1 1-1h4.5A2.5 2.5 0 0 1 22 9.5V17a1 1 0 0 1-1 1h-2", key: "cab" }],
+  ["path", { d: "M18 7v4h4", key: "window" }],
+  ["path", { d: "M14 13H2v4a1 1 0 0 0 1 1h2", key: "bed" }],
+  ["path", { d: "M9 18h5", key: "chassis" }],
+  ["rect", { x: "3", y: "7", width: "5", height: "6", rx: "1", key: "load-tall" }],
+  ["rect", { x: "9", y: "9.5", width: "3.5", height: "3.5", rx: "1", key: "load-small" }],
+  ["circle", { cx: "17", cy: "18", r: "2", key: "wheel-front" }],
+  ["circle", { cx: "7", cy: "18", r: "2", key: "wheel-back" }],
+]);
 
 const map = {
   home: House,
@@ -16,7 +33,7 @@ const map = {
   package: Package,
   hammer: Hammer,
   dolly: Forklift,
-  truck: Truck,
+  truck: CabOverTruck,
   repeat: Repeat,
 } satisfies Record<IconName, React.ComponentType<LucideProps>>;
 
